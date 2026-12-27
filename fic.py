@@ -66,11 +66,16 @@ def main():
     command = sys.argv[1]
 
     if command == "baseline":
+        key = getpass.getpass("Passphrase: ")
+        again = getpass.getpass("Repeat passphrase: ")
+        if key != again:
+            print("Passphrases do not match")
+            return
+
         baseline = build_baseline("watched")
         with open("baseline.json", "w", encoding="utf-8") as f:
             json.dump(baseline, f, indent=4)
 
-        key = getpass.getpass("Passphrase: ")
         sig = sign_file("baseline.json", key)
         with open("baseline.sig", "w", encoding="utf-8") as f:
             f.write(sig)
