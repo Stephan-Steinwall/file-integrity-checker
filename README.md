@@ -1,10 +1,10 @@
 # File Integrity Checker
 
-##Summary
+## Summary
 
 A Python command-line tool that detects changed, new and deleted files by comparing SHA-256 hashes against a signed baseline. I built it as a hands-on learning project, to understand how the file integrity monitoring used by SOC teams works.
 
-##How it works
+## How it works
 
 - **Baseline:** hashes every file under `watched/` with SHA-256 and saves the results to `baseline.json`.
 - **Signing:** creates an HMAC-SHA256 signature of `baseline.json` from a passphrase and saves it to `baseline.sig`. The passphrase is entered twice and is never saved.
@@ -34,7 +34,7 @@ py fic.py check
 Get-Content alerts.jsonl | ForEach-Object { $_ | ConvertFrom-Json } | Format-Table
 ```
 
-##Tests
+## Tests
 
 I ran these on my own Windows PC.
 
@@ -46,14 +46,14 @@ I ran these on my own Windows PC.
 | Save a new baseline with the wrong passphrase | `BASELINE_TAMPERED`, high | As expected |
 | Delete `baseline.sig` | `BASELINE_MISSING`, high | As expected |
 
-##What an analyst does next
+## What an analyst does next
 
 1. Look for `BASELINE_TAMPERED` or `BASELINE_MISSING` first. If the baseline can't be trusted, neither can the file results. Rule out a mistyped passphrase.
 2. For `MODIFIED` files, compare the file with a backup and look for an approved change.
 3. For `NEW` files, check who created the file and look up its hash.
 4. For `DELETED` logs, check whether log rotation explains it. If not, treat it as possible evidence removal and escalate.
 
-##Limitations
+## Limitations
 
 - An attacker with full control of the PC can edit `alerts.jsonl`, change `fic.py` or capture the passphrase. A production setup would send alerts to another machine and keep the signing key out of the local user's reach.
 - It only checks when someone runs it, so it can miss a file that is changed and then changed back.
@@ -61,6 +61,6 @@ I ran these on my own Windows PC.
 - A renamed file is reported as one deleted file and one new file.
 - It stores hashes, not contents, so it shows that a file changed but not what changed.
 
-## 7. What I learned
+## What I learned
 
 TODO: write two or three sentences yourself.
