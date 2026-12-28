@@ -61,6 +61,3 @@ I ran these on my own Windows PC.
 - A renamed file is reported as one deleted file and one new file.
 - It stores hashes, not contents, so it shows that a file changed but not what changed.
 
-## What I learned
-
-TODO: write two or three sentences yourself.
